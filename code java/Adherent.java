@@ -15,4 +15,8 @@ public class Adherent {
     public String getIdAdherent() {
         return idAdherent;
     }
+
+    public int getNombreEmprunts() {
+        return emprunts.size();
+    }
 }

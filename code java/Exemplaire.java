@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Exemplaire {
+public class Exemplaire implements Consultable {
     private String idExemplaire;
     private ArrayList<Emprunt> emprunts = new ArrayList<>();
 
@@ -14,5 +14,13 @@ public class Exemplaire {
 
     public String getIdExemplaire() {
         return idExemplaire;
+    }
+
+    public int getNombreEmprunts() {
+        return emprunts.size();
+    }
+
+    public String consulter() {
+        return "Emprunt de l'exemplaire " + idExemplaire;
     }
 }
