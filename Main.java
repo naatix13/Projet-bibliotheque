@@ -12,5 +12,12 @@ public class Main {
         System.out.println("Du jour " + emprunt.getDateDebut() + " au jour " + emprunt.getDateRetour());
         System.out.println("Jours de retard au jour 25 : " + emprunt.joursDeRetard(25));
         System.out.println("Nombre d'emprunts de " + adherent.getIdAdherent() + " : " + adherent.getEmprunts().size());
+
+        BaseDeDonnees.ajouterExemplaire(exemplaire);
+        BaseDeDonnees.ajouterAdherent(adherent);
+        BaseDeDonnees.ajouterEmprunt(emprunt);
+
+        System.out.println("Emprunts enregistres dans la base :");
+        BaseDeDonnees.afficherEmprunts();
     }
 }

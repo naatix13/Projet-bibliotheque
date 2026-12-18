@@ -2,6 +2,9 @@
 -- Une table par classe Java : exemplaire, adherent, emprunt
 -- Les associations deviennent des cles etrangeres dans la table emprunt
 
+CREATE DATABASE IF NOT EXISTS bibliotheque;
+USE bibliotheque;
+
 DROP TABLE IF EXISTS emprunt;
 DROP TABLE IF EXISTS exemplaire;
 DROP TABLE IF EXISTS adherent;
@@ -18,7 +21,7 @@ CREATE TABLE adherent (
 -- Exemplaire 1 --- 0..n Emprunt
 -- Adherent   1 --- 0..n Emprunt (effectue)
 CREATE TABLE emprunt (
-    id_emprunt    INT PRIMARY KEY,
+    id_emprunt    INT AUTO_INCREMENT PRIMARY KEY,
     date_debut    INT NOT NULL,
     date_retour   INT NOT NULL,
     id_exemplaire VARCHAR(20) NOT NULL,
@@ -35,9 +38,9 @@ INSERT INTO exemplaire (id_exemplaire) VALUES ('EX-3');
 INSERT INTO adherent (id_adherent, email) VALUES ('Alice', 'alice@mail.com');
 INSERT INTO adherent (id_adherent, email) VALUES ('Bob', 'bob@mail.com');
 
-INSERT INTO emprunt (id_emprunt, date_debut, date_retour, id_exemplaire, id_adherent) VALUES (1, 1, 21, 'EX-1', 'Alice');
-INSERT INTO emprunt (id_emprunt, date_debut, date_retour, id_exemplaire, id_adherent) VALUES (2, 5, 25, 'EX-2', 'Alice');
-INSERT INTO emprunt (id_emprunt, date_debut, date_retour, id_exemplaire, id_adherent) VALUES (3, 10, 30, 'EX-3', 'Bob');
+INSERT INTO emprunt (date_debut, date_retour, id_exemplaire, id_adherent) VALUES (1, 21, 'EX-1', 'Alice');
+INSERT INTO emprunt (date_debut, date_retour, id_exemplaire, id_adherent) VALUES (5, 25, 'EX-2', 'Alice');
+INSERT INTO emprunt (date_debut, date_retour, id_exemplaire, id_adherent) VALUES (10, 30, 'EX-3', 'Bob');
 
 -- Requetes utiles
 
